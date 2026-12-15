@@ -10,7 +10,7 @@
 				"-Wextra",
 				"-fdiagnostics-color=always",
 				"-g",
-				"${file}",
+				"${fileDirname}\\*.c",
 				"-o",
 				"${fileDirname}\\${fileBasenameNoExtension}.exe"	// para poder compilar os executaveis (.exe) e salvar nas respectivas pastas
 			],

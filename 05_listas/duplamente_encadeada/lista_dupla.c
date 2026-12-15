@@ -1,15 +1,7 @@
-#include <stdio.h>
 #include <stdlib.h>
+#include "lista_dupla.h"
 
-typedef struct elemento {
-    struct elemento *ant;
-    int dado;
-    struct elemento *prox;
-} Elem;
-
-typedef Elem* Lista;
-
-Lista* cria_lista() {
+Lista* cria_lista(void) {
     Lista* li = (Lista*) malloc(sizeof(Lista));
     if (li != NULL)
         *li = NULL;
@@ -56,16 +48,8 @@ void remove_valor(Lista* li, int valor) {
     free(no);
 }
 
-int main() {
-    Lista* li = cria_lista();
-
-    insere_inicio(li, 10); // Ficará no fim:    30 <-> 20 <-> 10
-    insere_inicio(li, 20); // Ficará no meio:   30 <-> 20 <-> 10
-    insere_inicio(li, 30); // Ficará no início: 30 <-> 20 <-> 10
-
-    remove_valor(li, 20);  // Coloque o Breakpoint AQUI!
-
-    // Libera o restante da memória
+void libera_lista(Lista* li) {
+    if (li == NULL) return;
     Elem* atual = *li;
     while (atual != NULL) {
         Elem* temp = atual;
@@ -73,6 +57,4 @@ int main() {
         free(temp);
     }
     free(li);
-
-    return 0;
 }
