@@ -12,7 +12,7 @@
 				"-g",
 				"${fileDirname}\\*.c",
 				"-o",
-				"${fileDirname}\\${fileBasenameNoExtension}.exe"	// para poder compilar os executaveis (.exe) e salvar nas respectivas pastas
+				"${fileDirname}\\${workspaceFolderBasename}.exe"
 			],
 			"options": {
 				"cwd": "${fileDirname}"

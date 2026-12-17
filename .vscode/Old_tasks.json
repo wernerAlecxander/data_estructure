@@ -1,0 +1,31 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "cppbuild",
+			"label": "C/C++: gcc.exe arquivo de build ativo",
+			"command": "C:\\msys64\\ucrt64\\bin\\gcc.exe",
+			"args": [
+				"-Wall",
+				"-Wextra",
+				"-fdiagnostics-color=always",
+				"-g",
+				"${fileDirname}\\*.c",
+				"-o",
+				"${fileDirname}\\program.exe", 		/* isto permite executar qualquer aba aberta (main.c file.h e outros) e roda tudo em um único programa */
+				"${workspaceFolderBasename}.exe"	/* isto permite executar qualquer aba aberta (main.c file.h e outros) e roda tudo em um único programa */
+			],
+			"options": {
+				"cwd": "${fileDirname}"
+			},
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"detail": "compilador: C:\\msys64\\ucrt64\\bin\\gcc.exe"
+		}
+	]
+}
